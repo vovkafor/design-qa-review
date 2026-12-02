@@ -2,19 +2,35 @@
 
 **Turn three release links into an evidence-backed QA review.** Paste the approved Google Doc, a selected Figma frame, and the website preview. See which copy differs, which elements moved, and what to check in Playwright.
 
-[**Open the interactive sample report →**](https://vovkafor.github.io/design-qa-review/) · [Run locally](#run-locally) · [What the review can verify](#what-the-review-can-verify)
-
-![Northline release review showing a measured 52 px shift, paired screenshots, and a list of copy discrepancies](docs/showcase/release-review.png)
+[**Open the interactive sample report →**](https://vovkafor.github.io/design-qa-review/) · [How it works](#how-it-works) · [Run locally](#run-locally)
 
 ## Why I built it
 
-I used to review release pages with three tabs open: the approved copy, the Figma design, and the website. I checked the same text and layouts on each pass, then took screenshots and wrote up every mismatch for someone else to reproduce.
+At work, I reviewed release pages with three tabs open. I read the approved copy in Google Docs, found the corresponding layers in Figma, then checked what actually shipped in the browser. For each mismatch, I took screenshots, traced the expected wording or layout back to its source, and wrote a report someone else could reproduce. After a fix, I repeated the same checks.
 
-I built Design QA Review to automate that first pass. It reads the three sources, aligns the content, and shows where they disagree. I can jump to the source, see the area that moved, or turn a copy issue into a test before the next release.
+I kept repeating the same steps across releases, so I built Design QA Review to automate that first pass. I paste the links, and the app matches the text, flags discrepancies, and collects evidence in one place. I use the report to decide which issues to file and can turn a confirmed website copy issue into a Playwright test for the next release.
+
+## How it works
+
+```mermaid
+flowchart LR
+    DOC["Google Docs<br/>Approved copy"] --> MATCH["Match visible text"]
+    FIG["Figma<br/>Text and positions"] --> MATCH
+    SITE["Website, optional<br/>Playwright capture"] --> MATCH
+    MATCH --> CHECK["Check wording<br/>and element positions"]
+    CHECK --> REPORT["Local HTML report<br/>Source links and paired screenshots"]
+    CHECK --> TEST["Playwright draft<br/>Website copy regressions"]
+```
+
+1. Read the chosen Google Docs tab or section and the visible text layers in the selected Figma frame. If a website link is supplied, capture its visible text and a screenshot at the frame's width.
+2. Pair exact text first, then accept close matches only when the pairing is clear. Show unmatched entries in the report so the reviewer can see what still needs checking.
+3. Compare approved and observed wording. For a website review, compare the positions of matched text elements, show where they moved, and generate test drafts for missing or changed website copy.
 
 ## What the demo shows
 
-Northline is a fictional launch page. Review it directly in the browser before installing anything.
+Northline is a fictional launch page. The public demo opens its completed report. Run the local app to review your own links.
+
+![Northline release review showing a measured 52 px shift, paired screenshots, and a list of copy discrepancies](docs/showcase/release-review.png)
 
 | Finding | What the evidence shows |
 | --- | --- |
