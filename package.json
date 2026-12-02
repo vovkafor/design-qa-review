@@ -1,0 +1,28 @@
+{
+  "name": "design-qa-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "demo": "npm run build && node dist/src/cli.js demo",
+    "review": "npm run build && node dist/src/cli.js review",
+    "benchmark": "npm run build && node dist/src/cli.js benchmark",
+    "launch": "npm run build && node --env-file-if-exists=.env dist/src/local-app.js",
+    "showcase": "npm run build && node dist/src/link-demo.js"
+  },
+  "dependencies": {
+    "playwright": "1.58.2",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "@types/pngjs": "6.0.5",
+    "typescript": "5.9.3"
+  }
+}

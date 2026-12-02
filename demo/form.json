@@ -1,0 +1,9 @@
+{
+  "input": "input[name=email]",
+  "submit": "button[data-qa=cta]",
+  "status": "[role=status]",
+  "cases": [
+    {"name": "Reject invalid email", "value": "wrong", "expected": "Enter a valid email address."},
+    {"name": "Confirm valid signup", "value": "review@example.test", "expected": "You’re on the list."}
+  ]
+}

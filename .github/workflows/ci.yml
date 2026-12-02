@@ -1,0 +1,33 @@
+name: Design QA
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: node dist/src/cli.js demo
+      - run: node dist/src/link-demo.js
+      - name: Generated test catches the candidate and passes the corrected page
+        run: |
+          fixture="$(node --input-type=module -e 'import {pathToFileURL} from "node:url"; import {resolve} from "node:path"; console.log(pathToFileURL(resolve("demo/launch.html")).href)')"
+          candidate_log="$(mktemp)"
+          if REVIEW_URL="$fixture?variant=defect" node --test --test-reporter=tap out/launch-demo/candidate/regression.test.mjs > "$candidate_log" 2>&1; then
+            echo "The candidate unexpectedly passed its generated regression tests." >&2
+            exit 1
+          fi
+          cat "$candidate_log"
+          grep -Fx '# fail 2' "$candidate_log"
+          REVIEW_URL="$fixture" node --test --test-reporter=tap out/launch-demo/candidate/regression.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: design-qa-demo
+          path: out/launch-demo

@@ -1,0 +1,7 @@
+.git
+node_modules
+dist
+out
+.npm-cache
+.env*
+.DS_Store

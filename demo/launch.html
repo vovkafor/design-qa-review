@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline · Launch preview</title>
+<style>
+:root{color:#1e2924;background:#f3f1e9;font-family:Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0}
+main{max-width:1032px;margin:auto;padding:36px 64px 50px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bfc3ad;padding-bottom:22px}
+.brand{font-weight:900;letter-spacing:-.045em;font-size:28px}
+.nav{color:#31553b;font-size:13px;letter-spacing:.09em;font-weight:700}
+.hero{padding:45px 0 43px}small{display:block;color:#31553b;text-transform:uppercase;font-weight:700;letter-spacing:.13em}
+h1{font-size:60px;line-height:1;letter-spacing:-.063em;margin:12px 0 14px;color:#173b29}
+p{font-size:17px;line-height:1.42;margin:0} .hero p{max-width:460px;color:#35433b}
+a.cta{display:inline-block;margin-top:22px;padding:13px 19px;background:#285539;color:white;border-radius:5px;text-decoration:none;font-weight:700}
+section{border-top:1px solid #bfc3ad;padding-top:20px}
+h2{font-size:25px;margin:0 0 12px;letter-spacing:-.025em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{padding:18px 16px 24px;border:1px solid #bfc3ad;background:#fffdf6;border-radius:8px}
+article:nth-child(2){background:#e6ebd8}article:last-child{background:#eadfd0}
+h3{font-size:17px;margin:0 0 6px}article p{font-size:14px;color:#414a40}
+footer{color:#435748;font-size:13px;margin-top:23px}
+@media(max-width:700px){main{padding:25px 22px}.cards{grid-template-columns:1fr}h1{font-size:40px}}
+</style>
+<main id="home">
+<header><span class="brand">Northline.</span><span class="nav">FIELD GUIDE / SUMMER 2027</span></header>
+<div class="hero">
+<small>Northline / early access</small>
+<h1>Make more room for the outdoors.</h1>
+<p>Plan quieter weekends with trail notes, packing lists and maps that work offline.</p>
+<a class="cta" href="#features">Get early access</a>
+</div>
+<section id="features">
+<h2>Built for a longer weekend.</h2>
+<div class="cards">
+<article><h3>Follow better trails.</h3><p>Find a route that fits your time and pace.</p></article>
+<article><h3>Pack what you need.</h3><p>Start with a list you can make your own.</p></article>
+<article><h3>Take your maps offline.</h3><p>Keep the route in reach when signal drops.</p></article>
+</div>
+</section>
+<footer>Made for weekends away.</footer>
+</main>
+<script>
+const variant = new URL(location.href).searchParams.get('variant');
+if (variant === 'defect') {
+  document.querySelector('.cta').textContent = 'Get early acess';
+  document.querySelector('article:last-child').style.transform = 'translateX(52px)';
+  document.querySelector('footer').remove();
+}
+if (variant === 'figma') {
+  document.querySelector('.hero p').textContent = 'Plan quieter weekends with trail notes, packing lists and maps that work offine.';
+}
+</script>
+</html>

@@ -1,0 +1,74 @@
+{
+  "title": "Northline launch page",
+  "sources": {
+    "copy": "Northline · Google Docs fixture",
+    "design": "Northline · Figma reference fixture",
+    "site": "Northline · release preview fixture"
+  },
+  "viewport": {
+    "width": 1040,
+    "height": 720
+  },
+  "coverage": {
+    "copy": 8,
+    "design": 8,
+    "site": 7,
+    "uncertain": 1
+  },
+  "findings": [
+    {
+      "id": "layout-approved-7",
+      "kind": "geometry",
+      "title": "“Take your maps offline.” is shifted 52 px right",
+      "expected": "Text starts at x = 698 px after aligning the page to Figma.",
+      "actual": "Text starts at x = 750 px in the browser.",
+      "source": "Northline · Figma reference fixture · h3 · “Take your maps offline.” → Northline · release preview fixture · h3 · “Take your maps offline.”",
+      "draft": "Align “Take your maps offline.” with the approved frame. Text starts at x = 750 px in the browser. Text starts at x = 698 px after aligning the page to Figma.",
+      "evidence": {
+        "expected": "evidence/issue-1-figma.png",
+        "actual": "evidence/issue-1-site.png"
+      }
+    },
+    {
+      "id": "design-copy-approved-2",
+      "kind": "copy",
+      "title": "Figma copy differs: “Plan quieter weekends with trail notes,…”",
+      "expected": "Plan quieter weekends with trail notes, packing lists and maps that work offline.",
+      "actual": "Plan quieter weekends with trail notes, packing lists and maps that work offine.",
+      "source": "Northline CopyDoc · approved line 2 → Northline · Figma reference fixture · p · “Plan quieter weekends with trail notes, packing lists and maps that work offine.”",
+      "draft": "Figma copy differs: “Plan quieter weekends with trail notes,…”\nExpected: Plan quieter weekends with trail notes, packing lists and maps that work offline.\nObserved: Plan quieter weekends with trail notes, packing lists and maps that work offine.\nUpdate this Figma layer to the approved copy, or resolve the difference with the copy owner.\nEvidence: Northline CopyDoc · approved line 2 → Northline · Figma reference fixture · p · “Plan quieter weekends with trail notes, packing lists and maps that work offine.”"
+    },
+    {
+      "id": "site-copy-approved-3",
+      "kind": "copy",
+      "title": "Website copy differs: “Get early access”",
+      "expected": "Get early access",
+      "actual": "Get early acess",
+      "source": "Northline CopyDoc · approved line 3 → Northline · Figma reference fixture · a · “Get early access” → Northline · release preview fixture · a · “Get early acess”",
+      "draft": "Website copy differs: “Get early access”\nExpected: Get early access\nObserved: Get early acess\nUpdate the website text to the approved copy.\nEvidence: Northline CopyDoc · approved line 3 → Northline · Figma reference fixture · a · “Get early access” → Northline · release preview fixture · a · “Get early acess”",
+      "evidence": {
+        "expected": "evidence/issue-3-figma.png",
+        "actual": "evidence/issue-3-site.png"
+      }
+    },
+    {
+      "id": "site-missing-approved-8",
+      "kind": "missing",
+      "title": "Copy not found on the website: “Made for weekends away.”",
+      "expected": "Made for weekends away.",
+      "actual": "No corresponding text found in the captured page",
+      "source": "Northline CopyDoc · approved line 8 → Northline · Figma reference fixture · footer · “Made for weekends away.” → Northline",
+      "draft": "Copy not found on the website: “Made for weekends away.”\nExpected: Made for weekends away.\nObserved: No corresponding text found in the captured page\nCheck that the copy is visible at this viewport, then add or restore the approved text.\nEvidence: Northline CopyDoc · approved line 8 → Northline · Figma reference fixture · footer · “Made for weekends away.” → Northline"
+    }
+  ],
+  "tests": "regression.test.mjs",
+  "overview": {
+    "expected": "evidence/figma.png",
+    "actual": "evidence/website.png"
+  },
+  "notes": [
+    "Coverage counts visible text aligned with the approved copy. Repeated or weak matches require human review.",
+    "Layout checks compare text anchors at the Figma frame width. The report highlights position outliers where other matched anchors agree.",
+    "Generated browser tests check the reported copy on a preview you choose. Report URLs can contain private information."
+  ]
+}

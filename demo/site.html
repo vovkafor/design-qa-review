@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeaf8;color:#231a3a;font-family:Arial,sans-serif}
+main{width:700px;max-width:100%;margin:auto;padding:53px 40px}header{border-bottom:1px solid #a69bbd;padding-bottom:14px;font-size:14px;font-weight:bold;letter-spacing:2px}
+h1{font-size:49px;line-height:1.08;margin:34px 0 18px;letter-spacing:-1.9px}p{margin:0}
+#notice{height:27px;color:#51456b;font-size:16px}
+#rows{display:flex;gap:14px;margin:19px 0 17px} #rows p{padding:14px 10px;width:303px;background:#faf8ff;font-size:16px;border:1px solid #cfc3e2;border-radius:6px}
+#signal{height:94px;padding:31px;border-radius:9px;background:#d6edc5;color:#192a21;font-weight:700;font-size:23px;border-left:12px solid #438d60}
+#signal.purple{background:#c6c0f0;border-left-color:#563c99}
+#signal.amber{background:#f2d595;border-left-color:#9c5e16}
+#signal.outline{border:5px solid #293473}
+form{display:flex;align-items:end;gap:12px;margin-top:22px}label{font-size:14px;font-weight:600;display:grid;gap:6px}input,button{height:42px;border:1px solid #786b91;border-radius:6px;padding:0 12px;font:inherit}input{width:284px;background:#faf8ff}button{background:#2c2150;color:white;font-weight:600;width:126px}
+#status{margin-top:9px;color:#443567;font-size:14px}
+</style>
+<main>
+<header>ORBIT / RELEASE NOTES</header>
+<h1 data-qa="headline">Put your launch in motion.</h1>
+<p id="notice"><span data-qa="notice">No spam. Unsubscribe any time.</span></p>
+<div id="rows">
+  <p data-qa="details">A practical note every Tuesday.</p>
+  <p data-qa="coverage">Field notes from the release.</p>
+</div>
+<p id="signal" data-qa="signal">Release signal</p>
+<form novalidate>
+  <label>Email address <input required type="email" name="email"></label>
+  <button data-qa="cta">Join the list</button>
+</form>
+<p role="status" id="status" aria-live="polite"></p>
+</main>
+<script>
+const variant = new URL(location.href).searchParams.get('variant');
+const defect = variant === 'defect';
+const signal = document.querySelector('#signal');
+if (defect) {
+  document.querySelector('[data-qa=headline]').textContent = 'Put your launch in motoin.';
+  document.querySelector('[data-qa=notice]').remove();
+  document.querySelector('#rows').prepend(document.querySelector('[data-qa=coverage]'));
+  document.querySelector('[data-qa=cta]').style.transform = 'translateX(18px)';
+}
+if (defect || variant === 'purple') signal.classList.add('purple');
+if (variant === 'amber') signal.classList.add('amber');
+if (variant === 'outline') signal.classList.add('outline');
+const email = document.querySelector('input');
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#status').textContent = email.validity.valid
+    ? (defect ? 'Please try again.' : 'You’re on the list.')
+    : 'Enter a valid email address.';
+});
+</script>
+</html>
