@@ -4,9 +4,15 @@
 
 **Находит расхождения между согласованным текстом, макетом Figma и страницей перед релизом.**
 
-[**Открыть демо →**](https://vovkafor.github.io/design-qa-review/) · [Локальный запуск](README.md#run-locally) · [Доказательства и ограничения](docs/evaluation.md)
+[**Интерактивное демо →**](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=ru) · [Видеообзор](docs/media/walkthrough.webm) · [Локальный запуск](#локальный-запуск)
 
-[![Открыть просмотр · Design QA Review](docs/showcase/release-review.png)](https://vovkafor.github.io/design-qa-review/)
+| **4 проблемы** | **0 проблем** | **2 проверки** |
+| --- | --- | --- |
+| Страница с дефектами | Исправленная страница | Сгенерировано для Playwright |
+
+[![Открыть просмотр · Design QA Review](docs/showcase/release-review.png)](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=ru)
+
+[Данные замеров](docs/showcase/candidate/report.json)
 
 ## Что посмотреть в демо
 
@@ -24,12 +30,29 @@ Google Docs + Figma + снимок Playwright → сопоставление в�
 
 На контрольном примере найдено **4 проблемы** в кандидате и **0** после исправления. Две сгенерированные проверки падают на кандидате и проходят на исправлении. В публичном демо готовый отчёт, а локальное приложение принимает ваши ссылки.
 
+## Обзор проекта
+
+[Видеообзор](docs/media/walkthrough.webm) · [Интерактивное демо](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=ru)
+
 ## Локальный запуск
+
+Node.js 22.9+ и Chromium. Пример работает без учётных данных. Для своей проверки откройте http://127.0.0.1:4317 и вставьте ссылку на согласованный Google Docs, фрейм Figma с node-id и при необходимости URL сайта. Настройте чтение Google Docs и Figma по инструкции. Отчёты и снимки сохраняются локально. Для проверки форм используйте режим с явно размеченными блоками.
 
 ```sh
 npm ci
 npx playwright install chromium
+npm run launch
+```
+
+## Воспроизведение проверок
+
+```sh
+npm test
 npm run showcase
 ```
 
-[Техническое руководство на английском](README.md#run-locally)
+## Как читать результаты
+
+Проверка сопоставляет видимый текст и позиции при одном размере окна. Неоднозначные совпадения требуют просмотра. Опциональная локальная VLM через Ollama описывает выбранные фрагменты. Проверьте сгенерированные тесты Playwright перед использованием.
+
+[Техническое руководство](docs/evaluation.md)

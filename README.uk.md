@@ -4,9 +4,15 @@
 
 **Знаходить зміни між погодженим текстом, макетом Figma та сторінкою перед релізом.**
 
-[**Відкрити демо →**](https://vovkafor.github.io/design-qa-review/) · [Локальний запуск](README.md#run-locally) · [Докази й обмеження](docs/evaluation.md)
+[**Інтерактивне демо →**](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=uk) · [Відеоогляд](docs/media/walkthrough.webm) · [Локальний запуск](#локальний-запуск)
 
-[![Відкрити перегляд · Design QA Review](docs/showcase/release-review.png)](https://vovkafor.github.io/design-qa-review/)
+| **4 знахідки** | **0 знахідок** | **2 перевірки** |
+| --- | --- | --- |
+| Сторінка з дефектами | Виправлена сторінка | Згенеровано Playwright |
+
+[![Відкрити перегляд · Design QA Review](docs/showcase/release-review.png)](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=uk)
+
+[Докази вимірювань](docs/showcase/candidate/report.json)
 
 ## Що подивитися в демо
 
@@ -24,12 +30,29 @@ Google Docs + Figma + знімок Playwright → зіставлення вид�
 
 Контрольний приклад дав **4 знахідки** в кандидаті й **0** після виправлення. Дві згенеровані перевірки падають на кандидатові та проходять після виправлення. Публічне демо відкриває готовий звіт, а локальний застосунок приймає ваші посилання.
 
+## Огляд проєкту
+
+[Відеоогляд](docs/media/walkthrough.webm) · [Інтерактивне демо](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=uk)
+
 ## Локальний запуск
+
+Node.js 22.9+ і Chromium. Приклад працює без облікових даних. Для власної перевірки відкрийте http://127.0.0.1:4317 і вставте посилання на погоджений Google Docs, фрейм Figma з node-id і, за потреби, URL сайту. Надайте доступ на читання Google Docs та Figma за інструкцією. Звіти й знімки зберігаються локально. Для перевірки форм використовуйте режим із явно позначеними блоками.
 
 ```sh
 npm ci
 npx playwright install chromium
+npm run launch
+```
+
+## Відтворення перевірок
+
+```sh
+npm test
 npm run showcase
 ```
 
-[Технічний посібник англійською](README.md#run-locally)
+## Як читати результати
+
+Перевірка зіставляє видимий текст і позиції в одному розмірі вікна. Неоднозначні збіги потребують перегляду. За бажанням локальна VLM через Ollama описує вибрані фрагменти. Перевірте згенеровані тести Playwright перед використанням.
+
+[Технічний посібник](docs/evaluation.md)
