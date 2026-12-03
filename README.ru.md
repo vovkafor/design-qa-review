@@ -6,6 +6,10 @@
 
 [**Интерактивное демо →**](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=ru) · [Видеообзор](docs/media/walkthrough.webm) · [Локальный запуск](#локальный-запуск)
 
+## Почему я это сделал
+
+Когда я занимался ручным QA, я сверял согласованный текст в Google Docs со слоями в Figma, а потом проверял страницу в браузере. После исправлений приходилось снова открывать все три источника. Я решил автоматизировать первый проход и собрать точный текст и наглядные доказательства в одном отчёте.
+
 | **4 проблемы** | **0 проблем** | **2 проверки** |
 | --- | --- | --- |
 | Страница с дефектами | Исправленная страница | Сгенерировано для Playwright |
@@ -13,6 +17,10 @@
 [![Открыть просмотр · Design QA Review](docs/showcase/release-review.png)](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=ru)
 
 [Данные замеров](docs/showcase/candidate/report.json)
+
+## Результаты на графике
+
+![Проблемы до и после исправления](docs/portfolio-evidence.ru.svg)
 
 ## Что посмотреть в демо
 

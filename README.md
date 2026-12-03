@@ -6,6 +6,10 @@
 
 [**Interactive demo →**](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=en) · [Video walkthrough](docs/media/walkthrough.webm) · [Run locally](#run-locally)
 
+## Why I built it
+
+I used to do release QA by hand: check approved copy in Google Docs, find the matching layer in Figma, then verify the page in the browser. After a fix, I had to check all three again. I built this to automate that first pass and give the reviewer a single report with the exact text and side-by-side evidence.
+
 | **4 findings** | **0 findings** | **2 checks** |
 | --- | --- | --- |
 | Defective page | Corrected page | Playwright generated |
@@ -13,6 +17,10 @@
 [![Northline report showing the shifted card beside its Figma reference](docs/showcase/release-review.png)](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=en)
 
 [Measurement evidence](docs/showcase/candidate/report.json)
+
+## Results at a glance
+
+![Findings before and after the fix](docs/portfolio-evidence.en.svg)
 
 ## What to look for
 

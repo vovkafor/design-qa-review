@@ -6,6 +6,10 @@
 
 [**Інтерактивне демо →**](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=uk) · [Відеоогляд](docs/media/walkthrough.webm) · [Локальний запуск](#локальний-запуск)
 
+## Чому я це зробив
+
+Під час ручного QA я звіряв погоджений текст у Google Docs із шарами Figma та сторінкою в браузері. Після виправлень доводилося знову перевіряти всі три джерела. Я автоматизував перший прохід, щоб рецензент отримував один звіт із точним текстом і наочним порівнянням.
+
 | **4 знахідки** | **0 знахідок** | **2 перевірки** |
 | --- | --- | --- |
 | Сторінка з дефектами | Виправлена сторінка | Згенеровано Playwright |
@@ -13,6 +17,10 @@
 [![Відкрити перегляд · Design QA Review](docs/showcase/release-review.png)](https://vovkafor.github.io/routine-studio/showcase/?project=design-qa-review&lang=uk)
 
 [Докази вимірювань](docs/showcase/candidate/report.json)
+
+## Результати на графіку
+
+![Знахідки до та після виправлення](docs/portfolio-evidence.uk.svg)
 
 ## Що подивитися в демо
 
