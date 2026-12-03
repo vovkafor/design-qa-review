@@ -1,16 +1,20 @@
 # Design QA Review
 
-**Turn three release links into an evidence-backed QA review.** Paste the approved Google Doc, a selected Figma frame, and the website preview. See which copy differs, which elements moved, and what to check in Playwright.
+**English** · [Українська](README.uk.md) · [Русский](README.ru.md)
 
-[**Open the interactive sample report →**](https://vovkafor.github.io/design-qa-review/) · [How it works](#how-it-works) · [Run locally](#run-locally)
+**Find what changed between approved copy, the Figma design, and the page about to ship.**
 
-## Why I built it
+[**See the demo →**](https://vovkafor.github.io/design-qa-review/) · [Run locally](#run-locally) · [Evidence and limits](docs/evaluation.md)
 
-At work, I reviewed release pages with three tabs open. I read the approved copy in Google Docs, found the corresponding layers in Figma, then checked what actually shipped in the browser. For each mismatch, I took screenshots, traced the expected wording or layout back to its source, and wrote a report someone else could reproduce. After a fix, I repeated the same checks.
+[![Northline report showing the shifted card beside its Figma reference](docs/showcase/release-review.png)](https://vovkafor.github.io/design-qa-review/)
 
-I kept repeating the same steps across releases, so I built Design QA Review to automate that first pass. I paste the links, and the app matches the text, flags discrepancies, and collects evidence in one place. I use the report to decide which issues to file and can turn a confirmed website copy issue into a Playwright test for the next release.
+## What to look for
+
+A release reviewer needs to know where a change was introduced. Open the Northline report and select the shifted card. The report shows a **52 px shift** and lets you compare the Figma reference with the browser capture. Then open a copy issue to see the expected text, actual text, and source.
 
 ## How it works
+
+Google Docs + Figma + Playwright capture → match visible text → compare wording and positions → review the evidence.
 
 ```mermaid
 flowchart LR
@@ -22,15 +26,19 @@ flowchart LR
     CHECK --> TEST["Playwright draft<br/>Website copy regressions"]
 ```
 
-1. Read the chosen Google Docs tab or section and the visible text layers in the selected Figma frame. If a website link is supplied, capture its visible text and a screenshot at the frame's width.
-2. Pair exact text first, then accept close matches only when the pairing is clear. Show unmatched entries in the report so the reviewer can see what still needs checking.
-3. Compare approved and observed wording. For a website review, compare the positions of matched text elements, show where they moved, and generate test drafts for missing or changed website copy.
+## Where it helps
+
+Give developers one report with the exact layer or page evidence. Turn a confirmed website copy defect into a draft Playwright test.
+
+## What I verified
+
+The controlled sample yielded **4 findings** on the candidate and **0** on the corrected page. The two generated checks fail on the candidate and pass on the correction. The public demo is a precomputed report. The local app reviews your own links.
+
+[Finding evidence](docs/showcase/candidate/report.json) · [Clean report](https://vovkafor.github.io/design-qa-review/showcase/clean/)
 
 ## What the demo shows
 
 Northline is a fictional launch page. The public demo opens its completed report. Run the local app to review your own links.
-
-![Northline release review showing a measured 52 px shift, paired screenshots, and a list of copy discrepancies](docs/showcase/release-review.png)
 
 | Finding | What the evidence shows |
 | --- | --- |
